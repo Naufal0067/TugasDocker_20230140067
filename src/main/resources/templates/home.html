@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyWebsite 20230140067</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #eef2ff;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: #4f46e5;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* FOTO PROFILE */
+        .profile-img {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid white;
+        }
+
+        .logout {
+            background: white;
+            color: #4f46e5;
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* CONTENT */
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .title {
+            font-size: 22px;
+            font-weight: 600;
+            color: #111;
+        }
+
+        .btn-add {
+            background: #4f46e5;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            box-shadow: 0 4px 10px rgba(79,70,229,0.3);
+        }
+
+        /* CARD TABLE */
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            font-size: 12px;
+            color: #6b7280;
+            padding-bottom: 12px;
+        }
+
+        td {
+            padding: 14px 0;
+            border-bottom: 1px solid #f1f1f1;
+        }
+
+        tr:hover {
+            background: #f9fafb;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* BADGE */
+        .badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .laki {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .perempuan {
+            background: #fce7f3;
+            color: #be185d;
+        }
+
+        /* EMPTY */
+        .empty-box {
+            text-align: center;
+            padding: 40px 20px;
+            color: #9ca3af;
+        }
+
+        .empty-box img {
+            width: 120px;
+            opacity: 0.7;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div>My App | 20230140067</div>
+
+    <div class="nav-right">
+        <!-- FOTO KAMU -->
+        <img src="/images/foto.jpeg" class="profile-img" alt="Foto Saya">
+
+        <!-- LOGOUT -->
+        <a th:href="@{/logout}" class="logout">Logout</a>
+    </div>
+</div>
+
+<!-- CONTENT -->
+<div class="container">
+
+    <div class="header">
+        <div class="title">Data Mahasiswa</div>
+        <a th:href="@{/form}" class="btn-add">+ Tambah</a>
+    </div>
+
+    <div class="card">
+        <table>
+            <thead>
+            <tr>
+                <th>No</th>
+                <th>Nama</th>
+                <th>NIM</th>
+                <th>Gender</th>
+                <th>Jurusan</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:if="${#lists.isEmpty(userList)}">
+                <td colspan="5">
+                    <div class="empty-box">
+                        <img src="/images/empty.png" alt="kosong">
+                        <div>Belum ada data mahasiswa</div>
+                    </div>
+                </td>
+            </tr>
+
+            <tr th:each="user, stat : ${userList}">
+                <td th:text="${stat.index + 1}"></td>
+                <td th:text="${user.nama}"></td>
+                <td th:text="${user.nim}"></td>
+
+                <td>
+                    <span th:class="${user.jenisKelamin == 'Laki-laki'} ? 'badge laki' : 'badge perempuan'"
+                          th:text="${user.jenisKelamin}"></span>
+                </td>
+
+                <td th:text="${user.jurusan}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>
